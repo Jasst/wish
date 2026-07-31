@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:latest
+    container_name: wishlist-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: wishlist_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - wishlist_data:/var/lib/postgresql   # БЕЗ /data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+volumes:
+  wishlist_data:
